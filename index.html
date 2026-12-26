@@ -81,7 +81,7 @@
       <a href="#admissions" data-close-drawer>Admissions &amp; Syllabus</a>
       <a href="#notices" data-close-drawer>Notices &amp; Committees</a>
       <a href="#gallery" data-close-drawer>Campus Gallery</a>
-      <a href="#contact" data-close-drawer>Contact &amp; Feedback</a>
+      <a href="#contact" data-close-drawer>Contact Us</a>
       <a href="https://www.rgpvdiploma.in/StudentLife/StudentLogin.aspx" target="_blank" rel="noopener">RGPV Student Login ↗</a>
     </div>
   </div>
@@ -108,17 +108,19 @@
 
           <aside class="hero-aside" aria-label="Latest College Announcements">
             <div class="hero-aside-label">Notice Board Highlights</div>
-            <div class="hero-aside-item">
-              <strong>DTE M.P. Online Diploma Counseling (C-17)</strong>
-              <span>Round-1 registration, merit list &amp; college reporting schedule</span>
-            </div>
-            <div class="hero-aside-item">
-              <strong>Annual Sports Meet 2024–25</strong>
-              <span>Cricket, Volleyball, Table Tennis, Chess &amp; Carrom</span>
-            </div>
-            <div class="hero-aside-item">
-              <strong>5-Year Placement Report (2019–2024)</strong>
-              <span>395 students placed across core engineering recruiters</span>
+            <div id="hero-highlights">
+              <div class="hero-aside-item">
+                <strong>DTE M.P. Online Diploma Counseling (C-17)</strong>
+                <span>Round-1 registration, merit list &amp; college reporting schedule</span>
+              </div>
+              <div class="hero-aside-item">
+                <strong>Annual Sports Meet 2024–25</strong>
+                <span>Cricket, Volleyball, Table Tennis, Chess &amp; Carrom</span>
+              </div>
+              <div class="hero-aside-item">
+                <strong>5-Year Placement Report (2019–2024)</strong>
+                <span>395 students placed across core engineering recruiters</span>
+              </div>
             </div>
             <a href="#notices" class="hero-aside-link">View all notices &amp; orders →</a>
           </aside>
@@ -455,6 +457,19 @@
 
         <div class="notices-grid reveal" id="notices-grid"></div>
 
+        <div class="events-wrap reveal" id="events">
+          <div class="section-head" style="margin-bottom:28px;">
+            <div>
+              <div class="eyebrow">Event Board</div>
+              <h2 class="section-title" style="font-size:clamp(1.7rem,2.6vw,2.2rem);margin-bottom:6px;">Campus Events &amp; Celebrations</h2>
+              <p class="section-lead">
+                Highlights from academic seminars, sports meets, celebrations, and college activities published directly by the college office.
+              </p>
+            </div>
+          </div>
+          <div class="events-grid" id="events-grid"></div>
+        </div>
+
         <div class="committees-wrap reveal" id="committees">
           <div class="eyebrow">Governance &amp; Student Welfare</div>
           <h2 class="section-title" style="font-size:clamp(1.7rem,2.6vw,2.2rem);margin-bottom:20px;">Statutory College Committees</h2>
@@ -488,7 +503,7 @@
       </div>
     </section>
 
-    <!-- Contact & Interactive Student Feedback -->
+    <!-- Contact Us -->
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-grid reveal">
@@ -498,116 +513,35 @@
             <p class="section-lead">
               For admissions, counseling guidance, academic records, or campus recruitment inquiries, contact the administrative office in Seoni.
             </p>
-
-            <div class="contact-detail-list">
-              <div class="contact-detail">
-                <h4>Postal Address</h4>
-                <p>Government Polytechnic College, Seoni<br />Barapathhar, Seoni – 480661, Madhya Pradesh, India</p>
-              </div>
-              <div class="contact-detail">
-                <h4>Telephone</h4>
-                <p>
-                  <a href="tel:07692220568" class="tabular">07692-220568</a><br />
-                  <a href="tel:07692223776" class="tabular">07692-223776</a>
-                </p>
-              </div>
-              <div class="contact-detail">
-                <h4>Official Email</h4>
-                <p>
-                  <a href="mailto:prinpoly.sni@mp.gov.in">prinpoly.sni@mp.gov.in</a><br />
-                  <a href="mailto:poly_seo@rediffmail.com">poly_seo@rediffmail.com</a>
-                </p>
-              </div>
-              <div class="contact-detail">
-                <h4>Official Channels</h4>
-                <p style="display:flex;gap:18px;flex-wrap:wrap;margin-top:4px;">
-                  <a href="https://www.facebook.com/govtpolyseoni/" target="_blank" rel="noopener" class="text-link">Facebook ↗</a>
-                  <a href="https://www.instagram.com/gpcseoniofficial/" target="_blank" rel="noopener" class="text-link">Instagram ↗</a>
-                  <a href="https://www.mptechedu.org/" target="_blank" rel="noopener" class="text-link">DTE M.P. ↗</a>
-                </p>
-              </div>
-            </div>
           </div>
 
-          <div class="feedback-card" id="feedback">
-            <h3>Student Faculty Feedback Form</h3>
-            <p>
-              Digitized institutional 9-point academic feedback rubric. Submit course and teaching observations to support continuous quality improvement.
-            </p>
-            <form id="feedback-form">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="fb-year">Academic Year</label>
-                  <select id="fb-year" required>
-                    <option value="2026-27">2026–27</option>
-                    <option value="2025-26">2025–26</option>
-                    <option value="2024-25">2024–25</option>
-                    <option value="2023-24">2023–24</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="fb-branch">Branch</label>
-                  <select id="fb-branch" required>
-                    <option value="">Select branch</option>
-                    <option>Civil Engineering</option>
-                    <option>Mechanical Engineering</option>
-                    <option>Electrical Engineering</option>
-                    <option>Computer Science &amp; Engineering</option>
-                    <option>Humanities / First Year</option>
-                  </select>
-                </div>
-                <div class="field full">
-                  <label for="fb-faculty">Faculty Member</label>
-                  <select id="fb-faculty" required>
-                    <option value="">Select faculty member</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="fb-subject">Subject Name</label>
-                  <input id="fb-subject" type="text" placeholder="e.g., Data Structures" required />
-                </div>
-                <div class="field">
-                  <label for="fb-sem">Semester</label>
-                  <select id="fb-sem" required>
-                    <option value="">Select semester</option>
-                    <option>Semester 1</option>
-                    <option>Semester 2</option>
-                    <option>Semester 3</option>
-                    <option>Semester 4</option>
-                    <option>Semester 5</option>
-                    <option>Semester 6</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="fb-rating">Overall Rating</label>
-                  <select id="fb-rating" required>
-                    <option>Excellent</option>
-                    <option>Very Good</option>
-                    <option>Good</option>
-                    <option>Poor</option>
-                    <option>Very Poor</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="fb-roll">Student Name / Roll No.</label>
-                  <input id="fb-roll" type="text" placeholder="Optional for anonymous feedback" />
-                </div>
-              </div>
-
-              <button type="button" class="rubric-toggle" id="rubric-toggle" aria-expanded="false">
-                <span>Rate all 9 institutional evaluation criteria (optional)</span>
-                <span id="rubric-arrow">+</span>
-              </button>
-              <div class="rubric-list" id="rubric-list"></div>
-
-              <div class="field" style="margin-bottom:18px;">
-                <label for="fb-comments">Suggestions for Course Improvement</label>
-                <textarea id="fb-comments" rows="3" placeholder="Share constructive feedback on lab sessions, lectures, or study resources..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-dark" style="width:100%;">Submit Feedback (Demo Mode)</button>
-              <div class="form-success" id="feedback-success" role="status"></div>
-            </form>
+          <div class="contact-detail-list">
+            <div class="contact-detail">
+              <h4>Postal Address</h4>
+              <p>Government Polytechnic College, Seoni<br />Barapathhar, Seoni – 480661, Madhya Pradesh, India</p>
+            </div>
+            <div class="contact-detail">
+              <h4>Telephone</h4>
+              <p>
+                <a href="tel:07692220568" class="tabular">07692-220568</a><br />
+                <a href="tel:07692223776" class="tabular">07692-223776</a>
+              </p>
+            </div>
+            <div class="contact-detail">
+              <h4>Official Email</h4>
+              <p>
+                <a href="mailto:prinpoly.sni@mp.gov.in">prinpoly.sni@mp.gov.in</a><br />
+                <a href="mailto:poly_seo@rediffmail.com">poly_seo@rediffmail.com</a>
+              </p>
+            </div>
+            <div class="contact-detail">
+              <h4>Official Channels</h4>
+              <p style="display:flex;gap:18px;flex-wrap:wrap;margin-top:4px;">
+                <a href="https://www.facebook.com/govtpolyseoni/" target="_blank" rel="noopener" class="text-link">Facebook ↗</a>
+                <a href="https://www.instagram.com/gpcseoniofficial/" target="_blank" rel="noopener" class="text-link">Instagram ↗</a>
+                <a href="https://www.mptechedu.org/" target="_blank" rel="noopener" class="text-link">DTE M.P. ↗</a>
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -659,8 +593,9 @@
             <li><a href="#about">Principal's Desk</a></li>
             <li><a href="#placements">Placement Statistics</a></li>
             <li><a href="#notices">Notices &amp; Orders</a></li>
+            <li><a href="#events">Event Board</a></li>
             <li><a href="#committees">Statutory Committees</a></li>
-            <li><a href="#feedback">Student Feedback</a></li>
+            <li><a href="admin/hom.php">Admin Login</a></li>
           </ul>
         </div>
       </div>

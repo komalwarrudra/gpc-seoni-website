@@ -466,36 +466,36 @@ window.GPC_DATA = {
     { src: "assets/opt/gal-sports1.jpg", cat: "activities", title: "Campus Awareness & Art", caption: "Student creative competition held on campus" }
   ],
 
-  feedbackCriteria: [
-    "Has the teacher covered the entire syllabus as prescribed by RGPV / College?",
-    "Has the teacher covered relevant topics beyond the syllabus?",
-    "Has the teacher explained the concepts clearly?",
-    "Has the teacher encouraged students to ask questions?",
-    "Motivation and inspiration provided for students to learn?",
-    "Support for the development of students' practical skills?",
-    "Clarity of expectations communicated to students?",
-    "Feedback provided on students' academic progress?",
-    "Willingness to offer help and advice to students?"
-  ],
-
-  feedbackFaculty: [
-    "Shri S. K. Ade — Principal (Civil Engg.)",
-    "Shri R. K. Dubey — HOD, Training & Placement",
-    "Shri P. S. Baghel — Lecturer, Civil Engg.",
-    "Mr. Arihant Faujdar — Lecturer, Civil Engg.",
-    "Shri Ashish Kumar Maravi — Sr. Lecturer, CSE",
-    "Mr. Vicky Patil — Lecturer, CSE",
-    "Shri Devesh Mehra — Lecturer, Mechanical Engg.",
-    "Smt. Bhavani Sahu — Lecturer, Mechanical / I/C HOD Humanities",
-    "Mr. Bhuvneshwar Tekam — Lecturer, Mechanical Engg.",
-    "Mr. Ayush Agarwal — Lecturer, Mechanical Engg.",
-    "Shri K. K. Meshram — I/C HOD, Electrical Engg.",
-    "Shri K. L. Barasiya — Lecturer, Electrical Engg.",
-    "Shri V. N. Sharma — Lecturer, Electrical Engg.",
-    "Shri M. S. Ayyar — Lecturer, Electrical Engg.",
-    "Shri Abhishek Sen — Guest Lecturer, English",
-    "Miss Nivedita Awadhwal — Guest Lecturer, Physics",
-    "Miss Prachi Shukla — Guest Lecturer, Chemistry",
-    "Mrs. Narayani Tiwari — Guest Lecturer, Mathematics"
+  events: [
+    {
+      id: "republic-day-2025",
+      category: "Celebration",
+      date: "26 Jan 2025",
+      title: "Republic Day Celebration 2025",
+      summary: "Flag hoisting ceremony, address by the Principal, and cultural participation by faculty, staff, and students of GPC Seoni.",
+      docUrl: "assets/opt/gal-event1.jpg",
+      docLabel: "View Event Photo",
+      type: "image"
+    },
+    {
+      id: "annual-sports-2025",
+      category: "Sports",
+      date: "5–13 Mar 2025",
+      title: "Annual Sports Meet 2024–25",
+      summary: "Inter-branch competitions in Cricket, Volleyball, Table Tennis, Chess, and Carrom for boys and girls across all diploma programs.",
+      docUrl: "assets/docs/sports_info.jpeg",
+      docLabel: "View Sports Notice",
+      type: "image"
+    },
+    {
+      id: "engineers-day",
+      category: "Technical",
+      date: "15 Sep",
+      title: "Engineers' Day Tribute",
+      summary: "Annual campus tribute honouring Bharat Ratna Sir M. Visvesvaraya with student and faculty participation.",
+      docUrl: "assets/opt/gal-engineers-day.jpg",
+      docLabel: "View Event Photo",
+      type: "image"
+    }
   ]
 };

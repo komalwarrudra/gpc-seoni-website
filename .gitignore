@@ -2,3 +2,8 @@ assets/campus/
 assets/gallery/
 assets/people/
 .DS_Store
+
+# Production secrets & runtime uploads
+admin/config.php
+admin/uploads/*
+!admin/uploads/.htaccess

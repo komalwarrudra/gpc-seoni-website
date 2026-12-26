@@ -326,15 +326,19 @@
   const docModalBody = document.getElementById("doc-modal-body");
 
   function openDocModal(title, url, type) {
+    const cleanUrl = safeUrl(url);
+    if (!cleanUrl) return;
+    const safeTitle = escapeHtml(title);
+    const safeHref = escapeHtml(cleanUrl);
     docModalTitle.textContent = title;
     if (type === "pdf") {
       docModalBody.innerHTML = `
-        <iframe src="${url}" title="${title}" style="width:100%;height:68vh;border:none;background:#fff;"></iframe>
-        <div style="margin-top:14px;"><a href="${url}" target="_blank" rel="noopener" class="btn btn-dark">Open PDF in New Tab ↗</a></div>`;
+        <iframe src="${safeHref}" title="${safeTitle}" style="width:100%;height:68vh;border:none;background:#fff;"></iframe>
+        <div style="margin-top:14px;"><a href="${safeHref}" target="_blank" rel="noopener" class="btn btn-dark">Open PDF in New Tab ↗</a></div>`;
     } else {
       docModalBody.innerHTML = `
-        <img src="${url}" alt="${title}" style="max-width:100%;max-height:70vh;margin:0 auto;border:1px solid var(--line);background:#fff;" />
-        <div style="margin-top:14px;"><a href="${url}" target="_blank" rel="noopener" class="btn btn-dark">Open Full Resolution ↗</a></div>`;
+        <img src="${safeHref}" alt="${safeTitle}" style="max-width:100%;max-height:70vh;margin:0 auto;border:1px solid var(--line);background:#fff;" />
+        <div style="margin-top:14px;"><a href="${safeHref}" target="_blank" rel="noopener" class="btn btn-dark">Open Full Resolution ↗</a></div>`;
     }
     docModal.classList.add("open");
     docModal.setAttribute("aria-hidden", "false");
@@ -351,28 +355,111 @@
     if (e.target === docModal) closeDocModal();
   });
 
-  const noticesGrid = document.getElementById("notices-grid");
-  noticesGrid.innerHTML = D.notices
-    .map(
-      (n) => `
+  // ---------- Safe HTML & URL helpers ----------
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(value) {
+    const raw = String(value ?? "").trim();
+    if (!raw) return "";
+    if (/^\s*(javascript|data|vbscript):/i.test(raw)) return "";
+    if (/^https?:\/\//i.test(raw)) return raw;
+    if (raw.startsWith("//")) return "";
+    return raw;
+  }
+
+  function buildCardAction(item) {
+    const url = safeUrl(item.docUrl);
+    if (!url) return "";
+    const type = item.type || "image";
+    const label = escapeHtml(item.docLabel || "View Attachment");
+
+    if (type === "pdf" || type === "image") {
+      return `
+        <button class="text-link" style="background:none;border-top:none;border-left:none;border-right:none;padding-left:0;padding-right:0;" data-doc-url="${escapeHtml(url)}" data-doc-title="${escapeHtml(item.title)}" data-doc-type="${escapeHtml(type)}">
+          ${label} →
+        </button>`;
+    }
+
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="text-link">${label} ↗</a>`;
+  }
+
+  function renderNoticeCard(n) {
+    return `
       <article class="notice-card">
         <div>
           <div class="notice-meta">
-            <span class="notice-cat">${n.category}</span>
+            <span class="notice-cat">${escapeHtml(n.category || "General")}</span>
             <span style="color:var(--line-strong);">|</span>
-            <span class="notice-date">${n.date}</span>
+            <span class="notice-date">${escapeHtml(n.date || "")}</span>
           </div>
-          <h3>${n.title}</h3>
-          <p>${n.summary}</p>
+          <h3>${escapeHtml(n.title)}</h3>
+          ${n.summary ? `<p>${escapeHtml(n.summary)}</p>` : ""}
         </div>
-        <div>
-          <button class="text-link" style="background:none;border-top:none;border-left:none;border-right:none;padding-left:0;padding-right:0;" data-doc-url="${n.docUrl}" data-doc-title="${n.title}" data-doc-type="${n.type}">
-            ${n.docLabel} →
-          </button>
-        </div>
-      </article>`
-    )
-    .join("");
+        <div>${buildCardAction(n)}</div>
+      </article>`;
+  }
+
+  const heroHighlightsEl = document.getElementById("hero-highlights");
+  const noticesGrid = document.getElementById("notices-grid");
+  const eventsGrid = document.getElementById("events-grid");
+
+  function renderHeroHighlights(items) {
+    if (!heroHighlightsEl || !Array.isArray(items) || !items.length) return;
+    heroHighlightsEl.innerHTML = items
+      .slice(0, 3)
+      .map((n) => {
+        const sub = n.summary
+          ? n.summary.length > 88
+            ? `${n.summary.slice(0, 85).trim()}…`
+            : n.summary
+          : `${n.category || "Notice"} · ${n.date || ""}`;
+        return `
+          <div class="hero-aside-item">
+            <strong>${escapeHtml(n.title)}</strong>
+            <span>${escapeHtml(sub)}</span>
+          </div>`;
+      })
+      .join("");
+  }
+
+  function renderNotices(items) {
+    noticesGrid.innerHTML = items.map(renderNoticeCard).join("");
+    renderHeroHighlights(items);
+  }
+
+  function renderEvents(items) {
+    if (!eventsGrid) return;
+    eventsGrid.innerHTML = items.map(renderNoticeCard).join("");
+  }
+
+  // Render static defaults immediately for instant paint & static hosting fallback
+  renderNotices(D.notices || []);
+  renderEvents(D.events || []);
+
+  // Hydrate live Notice Board & Event Board from PHP/MySQL backend when available
+  async function loadLiveBoard(endpoint, onItems) {
+    if (window.location.protocol === "file:") return;
+    try {
+      const res = await fetch(endpoint, { headers: { Accept: "application/json" }, cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+        onItems(data.items);
+      }
+    } catch (_) {
+      // Static preview or backend offline — keep default data.js entries
+    }
+  }
+
+  loadLiveBoard("admin/get_notices.php", renderNotices);
+  loadLiveBoard("admin/get_events.php", renderEvents);
 
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-doc-url]");
@@ -512,51 +599,6 @@
         updateLightbox();
       }
     }
-  });
-
-  // ---------- Interactive Student Feedback Form ----------
-  const fbFaculty = document.getElementById("fb-faculty");
-  fbFaculty.innerHTML += D.feedbackFaculty.map((f) => `<option>${f}</option>`).join("");
-
-  const rubricToggle = document.getElementById("rubric-toggle");
-  const rubricList = document.getElementById("rubric-list");
-  const rubricArrow = document.getElementById("rubric-arrow");
-
-  rubricList.innerHTML = D.feedbackCriteria
-    .map(
-      (q, i) => `
-      <div class="rubric-item">
-        <span>${i + 1}. ${q}</span>
-        <select aria-label="Criterion ${i + 1} rating">
-          <option>Excellent</option>
-          <option selected>Very Good</option>
-          <option>Good</option>
-          <option>Poor</option>
-          <option>Very Poor</option>
-        </select>
-      </div>`
-    )
-    .join("");
-
-  rubricToggle.addEventListener("click", () => {
-    const open = rubricList.classList.toggle("open");
-    rubricToggle.setAttribute("aria-expanded", String(open));
-    rubricArrow.textContent = open ? "−" : "+";
-  });
-
-  const fbForm = document.getElementById("feedback-form");
-  const fbSuccess = document.getElementById("feedback-success");
-  fbForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const faculty = fbFaculty.value;
-    const branch = document.getElementById("fb-branch").value;
-    const subject = document.getElementById("fb-subject").value;
-    const rating = document.getElementById("fb-rating").value;
-    fbSuccess.innerHTML = `<strong>Feedback recorded locally (demo mode).</strong> Thank you — your <em>${rating}</em> evaluation for <strong>${faculty}</strong> (${branch} · ${subject}) is ready to connect to the college's backend endpoint.`;
-    fbSuccess.classList.add("visible");
-    fbForm.reset();
-    rubricList.classList.remove("open");
-    rubricArrow.textContent = "+";
   });
 
   // ---------- Subtle Scroll Reveal ----------
